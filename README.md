@@ -132,6 +132,17 @@ PYTHONUTF8=1 .venv/Scripts/langgraph dev --no-browser --no-reload --port 2024 --
 - [x] 第三阶段（本地版）：LangSmith trace 检查、5 条固定测试集验收与错误归因（C3–C5 token/成本待补）
 - [x] 第三阶段结论：**不采用 mda / LangSmith 托管部署**（本地 `langgraph dev` + SDK 客户端已覆盖演示、调试与验收；`managed-deepagents` 未作为项目依赖，也未保留部署配置）
 
+## 已知限制与未完成项
+
+- **未采用生产部署**：按项目定位（求职作品集 / 实习项目）不做 `mda / managed-deepagents` 托管部署；本地 `langgraph dev` + `main.py`（SDK 客户端）+ LangSmith Tracing 已验证
+- **无自动化单元 / 集成测试**：目前仅有 5 条人工端到端验收（7 项形式检查 35/35 通过，平均耗时 62.0s），无 pytest 用例与覆盖率
+- **输入参数**：`main.py` 只支持传产品名/关键词，尚未支持可选的「目标市场 / 产品简介」
+- **验收遗留的 3 处轻微问题**（详见 `evals/results.md` 已知限制）：
+  - C2：Coda（现 Superhuman Docs）定价新旧口径冲突，待人工复核
+  - C3：Fireflies 卖点仍写免费档无限 AI 摘要，与官网 Free 档 Limited 冲突
+  - C4：LaunchBar 官网 order 页价格仍标 `[需核实]`；Raycast 自身档位数字与抽查不一致，待复核
+- **成本数据**：C1 有成本（$0.01212），C2–C5 的 token 已记录但美元成本待从 LangSmith 补齐
+
 ## 免责声明
 
 报告内容由大模型生成，定价、功能等信息可能存在过时或偏差，正式使用前请以各产品官网为准。
