@@ -113,6 +113,10 @@ PYTHONUTF8=1 .venv/Scripts/langgraph dev --no-browser --no-reload --port 2024 --
 - **Agent 行为**：改 `AGENTS.md`（角色、流程、输出格式、防瞎编规则）
 - **子 Agent 技能**：在 `subagents/market-researcher/skills/<技能名>/SKILL.md`，需要 YAML frontmatter（`name` 必须和目录名一致，`description` 说明何时使用）
 
+## 面试演示材料
+
+- `docs/interview-demo.md`：一页架构图（Mermaid + 纯文本版）、5 分钟演示脚本（起 server → 跑 Notion → 看 trace → 讲 evals 闭环）、高频追问回答与兜底方案
+
 ## 验收（evals）
 
 - 固定测试用例：`evals/test-cases.md`（C1–C5：Linear / Notion / AI meeting note taker / Raycast / CRM for freelancers）
