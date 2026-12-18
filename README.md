@@ -8,6 +8,8 @@
 
 Supervisor 和 `content-writer` 都注册在本地 `langgraph dev` Agent Protocol 服务上（`langgraph.json`），`main.py` 作为客户端通过 `langgraph_sdk` 调用 Supervisor；也可以直接在 LangGraph Studio 里调试。
 
+> 运行形态说明：本项目为个人作品集项目，**已验证本地 `langgraph dev` + `main.py`（SDK 客户端）+ LangSmith Tracing**；**未采用 `mda` / `managed-deepagents`（LangSmith 托管部署）**，项目依赖与配置中也不包含部署相关包。
+
 ## 输出内容
 
 一份 Markdown 报告包含 4 个板块：
@@ -111,6 +113,10 @@ PYTHONUTF8=1 .venv/Scripts/langgraph dev --no-browser --no-reload --port 2024 --
 - **Agent 行为**：改 `AGENTS.md`（角色、流程、输出格式、防瞎编规则）
 - **子 Agent 技能**：在 `subagents/market-researcher/skills/<技能名>/SKILL.md`，需要 YAML frontmatter（`name` 必须和目录名一致，`description` 说明何时使用）
 
+## 使用与演示文档
+
+- `docs/usage-guide.md`：一页架构图（Mermaid + 纯文本版）、技术栈说明、本地环境搭建与运行指南、完整演示流程、常见问题排查与已知限制
+
 ## 验收（evals）
 
 - 固定测试用例：`evals/test-cases.md`（C1–C5：Linear / Notion / AI meeting note taker / Raycast / CRM for freelancers）
@@ -127,8 +133,19 @@ PYTHONUTF8=1 .venv/Scripts/langgraph dev --no-browser --no-reload --port 2024 --
 - [x] 第二阶段 3/3：异步子 Agent `content-writer`（本地 Agent Protocol 服务 + `AsyncSubAgent`）
 - [x] 第二阶段（续）：内容检查技能 `skills/content-review/SKILL.md`（输出前自检并修正）
 - [x] 人工验收闭环：`evals/` 固定测试题 + 验收清单 + 错误归因（C1–C5 已跑，第二轮重跑完成）
-- [x] 第三阶段（部分）：LangSmith trace 检查、5 条固定测试集验收与错误归因（C3–C5 token/成本待补）
-- [ ] 第三阶段（续）：部署到 LangSmith 并验证 SDK 调用
+- [x] 第三阶段（本地版）：LangSmith trace 检查、5 条固定测试集验收与错误归因（C3–C5 token/成本待补）
+- [x] 第三阶段结论：**不采用 mda / LangSmith 托管部署**（本地 `langgraph dev` + SDK 客户端已覆盖演示、调试与验收；`managed-deepagents` 未作为项目依赖，也未保留部署配置）
+
+## 已知限制与未完成项
+
+- **未采用生产部署**：按项目定位（个人作品集项目）不做 `mda / managed-deepagents` 托管部署；本地 `langgraph dev` + `main.py`（SDK 客户端）+ LangSmith Tracing 已验证
+- **无自动化单元 / 集成测试**：目前仅有 5 条人工端到端验收（7 项形式检查 35/35 通过，平均耗时 62.0s），无 pytest 用例与覆盖率
+- **输入参数**：`main.py` 只支持传产品名/关键词，尚未支持可选的「目标市场 / 产品简介」
+- **验收遗留的 3 处轻微问题**（详见 `evals/results.md` 已知限制）：
+  - C2：Coda（现 Superhuman Docs）定价新旧口径冲突，待人工复核
+  - C3：Fireflies 卖点仍写免费档无限 AI 摘要，与官网 Free 档 Limited 冲突
+  - C4：LaunchBar 官网 order 页价格仍标 `[需核实]`；Raycast 自身档位数字与抽查不一致，待复核
+- **成本数据**：C1 有成本（$0.01212），C2–C5 的 token 已记录但美元成本待从 LangSmith 补齐
 
 ## 免责声明
 
