@@ -1,0 +1,8 @@
+{
+  "dependencies": ["deepagents", "langchain", "langchain-deepseek", "langchain-tavily", "python-dotenv"],
+  "graphs": {
+    "supervisor": "./supervisor.py:graph",
+    "content_writer": "./subagents/content-writer/graph.py:graph"
+  },
+  "env": "./.env"
+}

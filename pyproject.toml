@@ -1,0 +1,15 @@
+[project]
+name = "gtm-research-agent"
+version = "0.1.0"
+requires-python = ">=3.14"
+dependencies = [
+    "colorama>=0.4.6",
+    "deepagents>=0.7.53",
+    "langchain>=1.7.0",
+    "langchain-deepseek>=1.2.1",
+    "langchain-tavily>=0.2.18",
+    "langgraph-cli[inmem]>=0.5.2",
+    "python-dotenv>=1.2.4",
+]
+# 配置国内镜像地址，可以让安装速度快一点
+default-index-url = "https://pypi.tuna.tsinghua.edu.cn/simple/"
